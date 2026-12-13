@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AttendWise · Download</title>
+<meta name="description" content="Know before you skip. Your real attendance from the AES portal, a leave planner, class tasks and Midu, your attendance assistant.">
+<meta name="theme-color" content="#0B0B0F">
+<!-- Link previews (WhatsApp, Instagram). If your Vercel address is different, change attendwise.vercel.app in the two lines below. -->
+<meta property="og:title" content="AttendWise: know before you skip">
+<meta property="og:description" content="Real attendance from the AES portal, a leave planner, class tasks and Midu. For Amal Jyothi students.">
+<meta property="og:image" content="https://attendwise.vercel.app/og.png">
+<meta property="og:url" content="https://attendwise.vercel.app/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0B0B0F; --sheet:#121218; --card:#1E1E26; --cell:#26262F; --border:#2A2A35; --text:#F5F5F7; --sub:#A1A1AA; --muted:#8B8B95; --lime:#D7F36B; --ink:#111114; --amber:#FBBF24; --red:#F87171; }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--text); font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5; }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .glow { position: fixed; inset: auto 0 -30vh 0; height: 70vh; background: radial-gradient(ellipse at center, rgba(120,150,30,.28), transparent 65%); pointer-events: none; z-index: -1; }
+
+  header { display: flex; align-items: center; gap: 12px; padding: 22px 0; }
+  header img { width: 40px; height: 40px; border-radius: 12px; }
+  header b { font-family: 'Inter Tight', Inter, sans-serif; font-size: 20px; letter-spacing: -.4px; }
+  header .tag { margin-left: auto; font-size: 13px; color: var(--sub); }
+
+  .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; padding: 28px 0 40px; }
+  h1 { font-family: 'Inter Tight', Inter, sans-serif; font-weight: 800; font-size: clamp(40px, 7vw, 68px); line-height: 1.02; letter-spacing: -2px; }
+  h1 span { color: var(--lime); }
+  .lead { color: var(--sub); font-size: 18px; margin: 18px 0 26px; max-width: 520px; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; height: 64px; padding: 0 30px; border-radius: 32px; background: var(--lime); color: var(--ink); font-weight: 700; font-size: 18px; text-decoration: none; transition: transform .15s; }
+  .btn:active { transform: scale(.97); }
+  .btn svg { width: 22px; height: 22px; }
+  .meta { margin-top: 14px; color: var(--muted); font-size: 13px; }
+  .notice { display: none; margin-top: 18px; padding: 14px 16px; border-radius: 18px; background: #3A3016; color: var(--amber); font-size: 14px; max-width: 520px; }
+
+  .qr { background: var(--card); border-radius: 28px; padding: 26px; text-align: center; }
+  .qr #qr { background: #fff; border-radius: 18px; padding: 14px; width: 232px; height: 232px; margin: 0 auto 14px; display: grid; place-items: center; }
+  .qr #qr img, .qr #qr svg { width: 204px; height: 204px; display: block; }
+  .qr p { color: var(--sub); font-size: 14px; }
+  .qr p b { color: var(--text); }
+
+  h2 { font-family: 'Inter Tight', Inter, sans-serif; font-size: 30px; letter-spacing: -.8px; margin-bottom: 6px; }
+  .h2sub { color: var(--sub); margin-bottom: 22px; }
+  section { padding: 34px 0; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .step { background: var(--card); border-radius: 26px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+  .step .n { width: 30px; height: 30px; border-radius: 15px; background: var(--lime); color: var(--ink); font-weight: 800; display: grid; place-items: center; font-size: 15px; }
+  .step h3 { font-size: 17px; }
+  .step p { color: var(--sub); font-size: 14px; }
+
+  /* Little drawn phone screens for the steps */
+  .phone { background: #0E0E13; border: 1px solid var(--border); border-radius: 22px; height: 210px; padding: 12px; position: relative; overflow: hidden; font-size: 12px; }
+  .bar { height: 26px; border-radius: 13px; background: var(--cell); color: var(--muted); display: flex; align-items: center; padding: 0 12px; font-size: 11px; }
+  .dlrow { margin-top: 14px; background: var(--card); border-radius: 14px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; }
+  .dlrow i { width: 30px; height: 30px; border-radius: 9px; background: var(--lime); display: block; flex: none; }
+  .dlrow small { color: var(--muted); display: block; }
+  .tap { color: var(--lime); font-weight: 700; margin-left: auto; }
+  .dialog { position: absolute; left: 12px; right: 12px; bottom: 12px; background: #24242C; border-radius: 16px; padding: 12px; }
+  .dialog b { display: block; font-size: 13px; margin-bottom: 4px; }
+  .dialog span { color: var(--sub); display: block; margin-bottom: 10px; }
+  .dialog .acts { display: flex; justify-content: flex-end; gap: 16px; font-weight: 700; }
+  .dialog .acts em { font-style: normal; color: var(--muted); }
+  .dialog .acts strong { color: var(--lime); }
+  .toggle { margin-top: 12px; background: var(--card); border-radius: 14px; padding: 12px; display: flex; align-items: center; justify-content: space-between; }
+  .toggle .sw { width: 38px; height: 22px; border-radius: 11px; background: var(--lime); position: relative; }
+  .toggle .sw::after { content: ''; position: absolute; right: 3px; top: 3px; width: 16px; height: 16px; border-radius: 8px; background: var(--ink); }
+  .ring { position: absolute; border: 2px solid var(--lime); border-radius: 999px; animation: pulse 1.6s ease-in-out infinite; pointer-events: none; }
+  @keyframes pulse { 0%,100% { opacity: .9; transform: scale(1); } 50% { opacity: .35; transform: scale(1.08); } }
+  .applogo { width: 64px; height: 64px; border-radius: 18px; margin: 18px auto 8px; display: block; }
+  .center { text-align: center; }
+  .center small { color: var(--muted); }
+
+  .feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .feat { background: var(--card); border-radius: 22px; padding: 16px 18px; }
+  .feat b { display: block; font-size: 15px; margin-bottom: 4px; }
+  .feat span { color: var(--sub); font-size: 14px; }
+
+  details { background: var(--card); border-radius: 20px; padding: 16px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--lime); font-weight: 700; font-size: 20px; line-height: 1; }
+  details[open] summary::after { content: '–'; }
+  details p { color: var(--sub); margin-top: 10px; font-size: 15px; }
+
+  footer { padding: 30px 0 50px; color: var(--muted); font-size: 13px; text-align: center; }
+  footer b { color: var(--lime); font-weight: 600; }
+
+  .sticky { display: none; }
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; gap: 24px; padding-top: 8px; }
+    .qr { display: none; }
+    .steps, .feats { grid-template-columns: 1fr; }
+    .btn { width: 100%; justify-content: center; }
+    .lead { font-size: 16px; }
+    header .tag { display: none; }
+    .sticky { display: block; position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 5; transition: transform .25s, opacity .25s; }
+    .sticky.hide { transform: translateY(120%); opacity: 0; }
+    footer { padding-bottom: 110px; }
+  }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="wrap">
+  <header>
+    <img src="icon-512.png" alt="">
+    <b>AttendWise</b>
+    <span class="tag">For Amal Jyothi College of Engineering</span>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Know before<br>you <span>skip.</span></h1>
+      <p class="lead">Your real attendance from the AES portal, what a leave would cost before you take it, your class's assignments and tests, and Midu to answer anything about it.</p>
+      <a class="btn" id="dl" href="#" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>
+        Download for Android
+      </a>
+      <p class="meta" id="meta">Android · free · about 30 MB</p>
+      <p class="notice" id="ios">AttendWise is Android only for now. Share this page with a friend who has Android, or check back later.</p>
+    </div>
+    <div class="qr">
+      <div id="qr"></div>
+      <p><b>Scan with your phone</b><br>to open this page and download</p>
+    </div>
+  </div>
+
+  <section id="install">
+    <h2>Install in 3 steps</h2>
+    <p class="h2sub">It's a one-time install. After this, updates arrive inside the app by themselves.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <div class="phone">
+          <div class="bar">attendwise.vercel.app</div>
+          <div class="dlrow"><i></i><div>AttendWise.apk<small>Download complete</small></div><span class="tap">Open</span></div>
+          <div class="ring" style="right:12px;top:52px;width:62px;height:40px"></div>
+        </div>
+        <h3>Download and open</h3>
+        <p>Tap the lime button. When the download finishes, tap <b>Open</b> (or open AttendWise.apk from Downloads).</p>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <div class="phone">
+          <div class="bar">Settings</div>
+          <div class="toggle"><span>Allow from this source</span><span class="sw"></span></div>
+          <div class="ring" style="right:14px;top:50px;width:52px;height:36px"></div>
+          <div class="dialog"><b>Install unknown apps</b><span>Your phone asks once because AttendWise isn't from the Play Store.</span></div>
+        </div>
+        <h3>Allow this install</h3>
+        <p>If your phone asks, tap <b>Settings</b>, turn on <b>Allow from this source</b>, then go back. If Play Protect warns you, tap <b>More details → Install anyway</b>.</p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <div class="phone center">
+          <img class="applogo" src="icon-512.png" alt="">
+          <b style="font-size:14px">AttendWise</b><br><small>Do you want to install this app?</small>
+          <div class="dialog" style="text-align:left"><div class="acts"><em>Cancel</em><strong>Install</strong></div></div>
+          <div class="ring" style="right:14px;bottom:15px;width:64px;height:32px"></div>
+        </div>
+        <h3>Install and sign in</h3>
+        <p>Tap <b>Install</b>, open the app and sign in with your <b>AES portal</b> admission number and password.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What you get</h2>
+    <p class="h2sub">Built by a student, for students.</p>
+    <div class="feats">
+      <div class="feat"><b>Your real numbers</b><span>Straight from the AES portal, with fee dues and the classes you can't miss today.</span></div>
+      <div class="feat"><b>Plan a leave</b><span>Full day, half day or one period. See every subject drop before you decide.</span></div>
+      <div class="feat"><b>Midu</b><span>Ask "can I bunk the next 2 periods?" or tell it "I was on duty on 3 Dec".</span></div>
+      <div class="feat"><b>Class tasks</b><span>Assignments, records and tests your class adds, with reminders the night before.</span></div>
+      <div class="feat"><b>Duty leave</b><span>Fest or hackathon? Those absences count as present.</span></div>
+      <div class="feat"><b>Alerts and widget</b><span>A morning briefing, a ping before must-attend classes, and your % on the home screen.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <p class="h2sub">The ones everyone asks.</p>
+    <details><summary>Is my password safe?</summary><p>Your password is stored only on your phone, in its secure storage. The app signs in to the college portal directly, the same way the website does. It never goes to any other server.</p></details>
+    <details><summary>Why isn't it on the Play Store?</summary><p>Not yet. For now it's shared directly, which is why your phone asks you to allow the install once. A Play Store version is planned.</p></details>
+    <details><summary>How do I update it?</summary><p>You don't need to. Fixes and new features download inside the app by themselves. Rarely, a big update needs a new install from this page; the app will tell you if so.</p></details>
+    <details><summary>Will teachers see that I'm planning a leave?</summary><p>No. Your attendance and plans stay on your phone. Only the class timetable and class tasks are shared, and only with your class.</p></details>
+    <details><summary>Something looks wrong</summary><p>Open Settings → Send feedback in the app, or tell Midu "report a bug". It reaches Pavan directly.</p></details>
+  </section>
+
+  <footer>
+    Made by <b>Pavan</b> · S4 CSE C · Amal Jyothi College of Engineering<br>
+    Not an official college app. Always check the AES portal for final numbers.
+  </footer>
+</div>
+
+<div class="sticky" id="sticky"><a class="btn" href="#" id="dl2" download>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>
+  Download for Android</a></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+  // ---- The only thing you may need to change: your GitHub user and the repo that holds the APK releases ----
+  const GITHUB_USER = 'pavankrishnanjj';
+  const GITHUB_REPO = 'attendwise-download';
+  const APK_NAME = 'AttendWise.apk';
+
+  const apk = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/releases/latest/download/${APK_NAME}`;
+  for (const id of ['dl', 'dl2']) document.getElementById(id).href = apk;
+
+  // iPhone: explain instead of downloading a file it can't open
+  const ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document)) {
+    document.getElementById('ios').style.display = 'block';
+    for (const id of ['dl', 'dl2']) { const b = document.getElementById(id); b.removeAttribute('href'); b.style.opacity = .45; b.style.pointerEvents = 'none'; }
+  }
+
+  // QR code of this page, for showing on a laptop or projector in class
+  try {
+    const q = qrcode(0, 'M'); q.addData(location.protocol.startsWith('http') ? location.href.split('#')[0] : 'https://attendwise.vercel.app/'); q.make();
+    document.getElementById('qr').innerHTML = q.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
+  } catch (e) { document.getElementById('qr').innerHTML = '<img src="qr.svg" alt="QR code for attendwise.vercel.app">'; }
+
+  // Latest version and size from GitHub, if it answers
+  fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/releases/latest`).then(r => r.ok ? r.json() : null).then(rel => {
+    if (!rel) return;
+    const a = (rel.assets || []).find(x => x.name === APK_NAME);
+    const mb = a ? `${Math.round(a.size / 1048576)} MB` : 'about 30 MB';
+    const d = new Date(rel.published_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+    document.getElementById('meta').textContent = `Android · free · ${mb} · version ${String(rel.tag_name).replace(/^v/, '')}, ${d}`;
+  }).catch(() => {});
+
+  // Hide the floating button while the main one is on screen
+  const sticky = document.getElementById('sticky');
+  new IntersectionObserver(([e]) => sticky.classList.toggle('hide', e.isIntersecting)).observe(document.getElementById('dl'));
+</script>
+</body>
+</html>
