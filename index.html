@@ -40,6 +40,8 @@
   .btn:active { transform: scale(.97); }
   .btn svg { width: 22px; height: 22px; }
   .meta { margin-top: 14px; color: var(--muted); font-size: 13px; }
+  .users { margin-top: 10px; font-size: 15px; font-weight: 600; color: var(--text, inherit); }
+  .users b { color: var(--lime); font-size: 18px; }
   .notice { display: none; margin-top: 18px; padding: 14px 16px; border-radius: 18px; background: #3A3016; color: var(--amber); font-size: 14px; max-width: 520px; }
 
   .qr { background: var(--card); border-radius: 28px; padding: 26px; text-align: center; }
@@ -127,6 +129,7 @@
         Download for Android
       </a>
       <p class="meta" id="meta">Android · free · about 30 MB</p>
+      <p class="users" id="users" hidden></p>
       <p class="notice" id="ios">Skippr is Android only for now. Share this page with a friend who has Android, or check back later.</p>
     </div>
     <div class="qr">
@@ -242,6 +245,16 @@
   // Hide the floating button while the main one is on screen
   const sticky = document.getElementById('sticky');
   new IntersectionObserver(([e]) => sticky.classList.toggle('hide', e.isIntersecting)).observe(document.getElementById('dl'));
+
+  // "Used by N students": one count per different student who has signed in to the app (stats/users in Firestore)
+  fetch('https://firestore.googleapis.com/v1/projects/attendwise-ee329/databases/(default)/documents/stats/users?key=AIzaSyDBZteCwsYyMCoupBNoPaFwzQelpH3W2vQ')
+    .then(r => r.ok ? r.json() : null).then(d => {
+      const n = Number(d?.fields?.count?.integerValue ?? d?.fields?.count?.doubleValue ?? 0);
+      if (!n) return;
+      const el = document.getElementById('users');
+      el.innerHTML = `Used by <b>${n.toLocaleString('en-IN')}</b> student${n === 1 ? '' : 's'}`;
+      el.hidden = false;
+    }).catch(() => {});
 </script>
 </body>
 </html>
