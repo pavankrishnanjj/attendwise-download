@@ -6,11 +6,11 @@
 <title>Skippr · Download</title>
 <meta name="description" content="Know before you skip. Your real attendance from the AES portal, a leave planner, class tasks and Midu, your attendance assistant.">
 <meta name="theme-color" content="#0B0B0F">
-<!-- Link previews (WhatsApp, Instagram). If your Vercel address is different, change attendwise-download.vercel.app in the two lines below. -->
+<!-- Link previews (WhatsApp, Instagram). If your Vercel address is different, change getskippr.vercel.app in the two lines below. -->
 <meta property="og:title" content="Skippr: know before you skip">
 <meta property="og:description" content="Real attendance from the AES portal, a leave planner, class tasks and Midu. For Amal Jyothi students.">
-<meta property="og:image" content="https://attendwise-download.vercel.app/og.png">
-<meta property="og:url" content="https://attendwise-download.vercel.app/">
+<meta property="og:image" content="https://getskippr.vercel.app/og.png">
+<meta property="og:url" content="https://getskippr.vercel.app/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
@@ -142,7 +142,7 @@
       <div class="step">
         <div class="n">1</div>
         <div class="phone">
-          <div class="bar">attendwise-download.vercel.app</div>
+          <div class="bar">getskippr.vercel.app</div>
           <div class="dlrow"><i></i><div>Skippr.apk<small>Download complete</small></div><span class="tap">Open</span></div>
           <div class="ring" style="right:12px;top:52px;width:62px;height:40px"></div>
         </div>
@@ -226,9 +226,9 @@
 
   // QR code of this page, for showing on a laptop or projector in class
   try {
-    const q = qrcode(0, 'M'); q.addData(location.protocol.startsWith('http') ? location.href.split('#')[0] : 'https://attendwise-download.vercel.app/'); q.make();
+    const q = qrcode(0, 'M'); q.addData(location.protocol.startsWith('http') ? location.href.split('#')[0] : 'https://getskippr.vercel.app/'); q.make();
     document.getElementById('qr').innerHTML = q.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
-  } catch (e) { document.getElementById('qr').innerHTML = '<img src="qr.svg" alt="QR code for attendwise-download.vercel.app">'; }
+  } catch (e) { document.getElementById('qr').innerHTML = '<img src="qr.svg" alt="QR code for getskippr.vercel.app">'; }
 
   // Latest version and size from GitHub, if it answers
   fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/releases/latest`).then(r => r.ok ? r.json() : null).then(rel => {
